@@ -32,14 +32,16 @@ test( 'authors in Gutenberg and loads the disclosure script only where used', as
 		const message = 'Saved from the Gutenberg iframe.';
 		const canvas = page.frameLocator( 'iframe[name="editor-canvas"]' );
 		await expect( canvas.locator( 'body' ) ).toBeVisible();
-		const welcome = page.getByRole( 'dialog', {
-			name: 'Welcome to the block editor',
-		} );
-		if ( await welcome.isVisible() ) {
-			await welcome
-				.getByRole( 'button', { name: 'Close', exact: true } )
-				.click();
-		}
+		// Turn the welcome guide off through preferences instead of racing its
+		// dialog, which can appear after the canvas on a fresh site or user.
+		await page.evaluate( () =>
+			window.wp.data
+				.dispatch( 'core/preferences' )
+				.set( 'core/edit-post', 'welcomeGuide', false )
+		);
+		await expect(
+			page.getByRole( 'dialog', { name: 'Welcome to the block editor' } )
+		).toHaveCount( 0 );
 
 		await page.evaluate( async ( postTitle ) => {
 			const { blocks, data } = window.wp;

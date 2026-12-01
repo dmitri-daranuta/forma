@@ -2,9 +2,29 @@
 Theme Name: Forma
 Description: A classic starter theme with one folder per Gutenberg block.
 Version: 1.0.0
-Requires at least: 6.6
+Requires at least: 6.8
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: forma
 */
+
+/* Skip link: hidden until it receives keyboard focus. */
+.skip-link {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	z-index: 100000;
+	padding: 0.75em 1em;
+	background: #fff;
+	color: #000;
+}
+
+.skip-link:not(:focus) {
+	clip-path: inset(50%);
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	white-space: nowrap;
+	padding: 0;
+}

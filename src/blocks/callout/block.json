@@ -1,5 +1,5 @@
 {
-	"$schema": "https://schemas.wp.org/wp/6.6/block.json",
+	"$schema": "https://schemas.wp.org/wp/6.8/block.json",
 	"apiVersion": 3,
 	"name": "blocks/callout",
 	"version": "1.0.0",

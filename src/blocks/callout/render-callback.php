@@ -9,7 +9,8 @@ defined( 'ABSPATH' ) || exit;
 
 $forma_message = $attributes['message'] ?? '';
 
-if ( '' === trim( $forma_message ) ) {
+// Check the text, not the markup: an empty RichText can leave tags such as <br>.
+if ( '' === trim( wp_strip_all_tags( $forma_message ) ) ) {
 	return;
 }
 ?>

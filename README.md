@@ -1,7 +1,7 @@
 # Forma
 
 A standalone classic WordPress theme that keeps each Gutenberg block in its
-own folder. It requires WordPress 6.6+ and PHP 7.4+.
+own folder. It requires WordPress 6.8+ and PHP 7.4+.
 
 ## Start a project
 
@@ -60,17 +60,22 @@ the wrapper class `wp-block-blocks-<slug>`; name inner elements
 
 Use `npm run dev` for watch mode. The build discovers entries from
 `block.json`, copies PHP renderers, and emits the JavaScript, CSS, and script
-dependency manifests into `build/blocks/`. WordPress registers the compiled
-metadata recursively on `init`, so adding a block requires no registration
-list. For a static block, remove the `render` field and return markup from
-`save` using `useBlockProps.save()`. For frontend JavaScript, add a
-`front.ts` and set `"viewScript": "file:./front.js"` in the metadata.
+dependency manifests into `build/blocks/`. It also writes
+`build/blocks-manifest.php`, which lists every block's metadata; the theme
+registers all blocks from it on `init` with
+`wp_register_block_types_from_metadata_collection()`, so adding a block
+requires no registration list. For a static block, remove the `render` field
+and return markup from `save` using `useBlockProps.save()`. For frontend
+JavaScript, add a `front.ts` and set `"viewScript": "file:./front.js"` in the
+metadata. Frontend scripts should avoid `@wordpress/*` imports: pass
+translated text from PHP instead, as Disclosure Group does.
 
 ## Checks
 
 `npm run typecheck`, `npm run lint:js`, and `npm run lint:css` check the
 source. `npm run format` applies WordPress JavaScript and JSON formatting.
-Webpack and TypeScript both resolve `@blocks/…` from `src/blocks/`.
+Types come from the `@wordpress/*` packages themselves; WordPress provides
+those packages at runtime, so the build does not bundle them.
 
 PHP follows the WordPress Coding Standards and is checked for PHP 7.4
 compatibility. `composer install` adds the tools, then:
@@ -112,8 +117,10 @@ Paragraph, and Buttons blocks so editors can change the copy and link with
 the usual block controls.
 
 Insert **Disclosure Group** to start with two core Details blocks. Its
-`front.ts` is built as `front.js` and registered through `viewScript`.
-On the frontend it adds an expand or collapse button to groups of at least
+`front.ts` is built as `front.js` and registered through `viewScript`. Its
+`render-callback.php` adds the translated button labels to the saved markup
+as `data-expand-label` and `data-collapse-label`, so the script loads no
+WordPress libraries. On the frontend it adds an expand or collapse button to groups of at least
 two Details blocks with no names set. Individual Details controls work on
 their own with JavaScript disabled. Named Details keep their native grouping
 behavior.
@@ -163,3 +170,8 @@ The pattern and Disclosure Group use native block markup. Core owns the
 Group layout, Details appearance, and button styling. The Disclosure Group
 uses the existing `wp-element-button` class for its frontend button and
 adds no stylesheet.
+
+`header.php` starts with a "Skip to content" link to `#main`. Its styles live
+in `style.css`, which the theme enqueues for global rules: hidden until it
+receives keyboard focus, then shown at the top of the page. (WordPress prints
+`theme.json` custom CSS only for block themes, so it can't hold these rules.)

@@ -7,32 +7,28 @@
 
 namespace Forma;
 
-use FilesystemIterator;
-use RecursiveDirectoryIterator;
-use RecursiveIteratorIterator;
-
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Register every compiled block found under build/blocks.
+ * Register every compiled block listed in build/blocks-manifest.php.
+ *
+ * `npm run build` writes the manifest, so WordPress reads one cached PHP file
+ * instead of scanning folders and parsing each block.json on every request.
  */
 function register_blocks() {
-	$build = dirname( __DIR__ ) . '/build/blocks';
+	$build    = dirname( __DIR__ ) . '/build';
+	$manifest = $build . '/blocks-manifest.php';
 
-	if ( ! is_dir( $build ) ) {
+	if ( ! is_readable( $manifest ) ) {
 		return;
 	}
 
-	$files = new RecursiveIteratorIterator(
-		new RecursiveDirectoryIterator( $build, FilesystemIterator::SKIP_DOTS )
-	);
+	wp_register_block_types_from_metadata_collection( $build . '/blocks', $manifest );
 
-	foreach ( $files as $file ) {
-		if ( 'block.json' !== $file->getFilename() || ! $file->isFile() ) {
-			continue;
-		}
+	$registry = \WP_Block_Type_Registry::get_instance();
 
-		$block_type = register_block_type( $file->getPathname() );
+	foreach ( require $manifest as $metadata ) {
+		$block_type = $registry->get_registered( $metadata['name'] );
 
 		if ( $block_type ) {
 			set_script_translations( $block_type );
@@ -46,6 +42,8 @@ add_action( 'init', __NAMESPACE__ . '\\register_blocks' );
  *
  * WordPress registers block.json script translations from WP_LANG_DIR
  * only, so JSON files generated into languages/ need an explicit path.
+ * Scripts that do not use wp-i18n are skipped, because registering
+ * translations would add wp-i18n as a dependency.
  *
  * @param \WP_Block_Type $block_type Registered block type.
  */
@@ -53,6 +51,12 @@ function set_script_translations( $block_type ) {
 	$handles = array_merge( $block_type->editor_script_handles, $block_type->view_script_handles );
 
 	foreach ( $handles as $handle ) {
+		$script = wp_scripts()->query( $handle );
+
+		if ( ! $script || ! in_array( 'wp-i18n', $script->deps, true ) ) {
+			continue;
+		}
+
 		wp_set_script_translations( $handle, 'forma', get_template_directory() . '/languages' );
 	}
 }

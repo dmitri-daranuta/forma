@@ -12,21 +12,21 @@
 		"defaults"
 	],
 	"scripts": {
-		"build": "wp-scripts build --webpack-copy-php",
-		"dev": "wp-scripts start --webpack-copy-php",
-		"format": "wp-scripts format src webpack.config.js tsconfig.json package.json theme.json",
+		"build": "wp-scripts build --webpack-copy-php --blocks-manifest",
+		"dev": "wp-scripts start --webpack-copy-php --blocks-manifest",
+		"format": "wp-scripts format src tsconfig.json package.json theme.json",
 		"lint:css": "wp-scripts lint-style \"src/**/*.scss\"",
-		"lint:js": "wp-scripts lint-js --resolve-plugins-relative-to node_modules/@wordpress/eslint-plugin src webpack.config.js",
+		"lint:js": "wp-scripts lint-js --resolve-plugins-relative-to node_modules/@wordpress/eslint-plugin src",
 		"typecheck": "tsc --noEmit",
 		"test:smoke": "playwright test --config tests/browser/playwright.config.cjs"
 	},
 	"devDependencies": {
 		"@playwright/test": "1.56.1",
 		"@types/react": "18.3.26",
-		"@types/wordpress__block-editor": "11.5.17",
-		"@types/wordpress__blocks": "12.5.18",
+		"@wordpress/block-editor": "20.1.0",
+		"@wordpress/blocks": "17.2.0",
 		"@wordpress/eslint-plugin": "22.21.0",
-		"@wordpress/i18n": "4.58.0",
+		"@wordpress/i18n": "7.2.0",
 		"@wordpress/prettier-config": "4.35.0",
 		"@wordpress/scripts": "31.0.0",
 		"eslint-import-resolver-typescript": "4.4.4",

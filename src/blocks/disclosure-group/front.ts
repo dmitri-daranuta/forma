@@ -1,8 +1,12 @@
-import { __ } from '@wordpress/i18n';
-
 document
-	.querySelectorAll( '.wp-block-blocks-disclosure-group' )
+	.querySelectorAll< HTMLElement >( '.wp-block-blocks-disclosure-group' )
 	.forEach( ( group ) => {
+		// The block's render callback adds translated labels.
+		const {
+			expandLabel = 'Expand all details',
+			collapseLabel = 'Collapse all details',
+		} = group.dataset;
+
 		const details = Array.from(
 			group.querySelectorAll< HTMLDetailsElement >(
 				':scope > details.wp-block-details'
@@ -23,9 +27,7 @@ document
 
 		const allOpen = () => details.every( ( detail ) => detail.open );
 		const updateLabel = () => {
-			button.textContent = allOpen()
-				? __( 'Collapse all details', 'forma' )
-				: __( 'Expand all details', 'forma' );
+			button.textContent = allOpen() ? collapseLabel : expandLabel;
 		};
 
 		button.addEventListener( 'click', () => {

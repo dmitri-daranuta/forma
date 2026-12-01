@@ -1,5 +1,5 @@
 {
-	"$schema": "https://schemas.wp.org/wp/6.6/block.json",
+	"$schema": "https://schemas.wp.org/wp/6.8/block.json",
 	"apiVersion": 3,
 	"name": "blocks/disclosure-group",
 	"version": "1.0.0",
@@ -14,5 +14,6 @@
 		"html": false
 	},
 	"editorScript": "file:./index.js",
-	"viewScript": "file:./front.js"
+	"viewScript": "file:./front.js",
+	"render": "file:./render-callback.php"
 }
