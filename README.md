@@ -19,6 +19,10 @@ needs renaming: PHP code lives in the `Forma` namespace, blocks use the
 project-specific identifiers, change them before any content is saved,
 because block names are stored in post content.
 
+The repository does not include `build/`, so build the theme once before
+activating it (see below). Until then WordPress loads the theme without its
+custom blocks.
+
 ## Develop
 
 Use Node 24 (`nvm use`) and run these commands from the theme directory:
@@ -31,9 +35,10 @@ npm run build
 Activate **Forma** under **Appearance → Themes** on a development
 site. Insert **Callout** in Gutenberg, enter a message, and preview the page.
 The example saves its message as a block attribute and renders it in PHP.
-The committed `build/` files let WordPress load the theme without npm on the
-server. Keep them with the source when committing changes or packaging the
-theme. Leave `node_modules/` out of deployments.
+`build/` is generated and ignored by Git. Run `npm ci && npm run build` in
+your deployment pipeline, or commit `build/` in the project repository if the
+server has no build step. Deploy `build/` with the theme and leave
+`node_modules/` out.
 
 ## Add a block
 
@@ -103,8 +108,9 @@ disabled. The test deletes the pages it creates.
 
 Tag a version (for example `git tag v1.1.0 && git push --tags`) so
 `composer create-project` can install it. Keep `Version` in `style.css` and
-`version` in `package.json` in step with the tag. Commit `build/` with each
-release so a new project works before its first `npm run build`.
+`version` in `package.json` in step with the tag. Run `npm run build`,
+`npm run typecheck`, `npm run lint:js` and `npm run lint:css` before
+tagging.
 
 ## Style ownership
 
