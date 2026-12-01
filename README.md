@@ -1,0 +1,120 @@
+# Forma
+
+A standalone classic WordPress theme that keeps each Gutenberg block in its
+own folder. It requires WordPress 6.6+ and PHP 7.4+.
+
+## Start a project
+
+Create a new theme from a tagged release with Composer, replacing `my-theme`
+with the folder name you want in `wp-content/themes/`:
+
+```sh
+composer create-project dmitri-daranuta/forma my-theme --repository='{"type":"vcs","url":"https://github.com/dmitri-daranuta/forma.git"}'
+```
+
+The copy has no link back to Forma. Change `Theme Name` and `Description` in
+`style.css`, and `name` in `package.json` and `composer.json`. Nothing else
+needs renaming: PHP code lives in the `Forma` namespace, blocks use the
+`blocks/` namespace, and strings use the `forma` text domain. If you want
+project-specific identifiers, change them before any content is saved,
+because block names are stored in post content.
+
+## Develop
+
+Use Node 24 (`nvm use`) and run these commands from the theme directory:
+
+```sh
+npm ci
+npm run build
+```
+
+Activate **Forma** under **Appearance → Themes** on a development
+site. Insert **Callout** in Gutenberg, enter a message, and preview the page.
+The example saves its message as a block attribute and renders it in PHP.
+The committed `build/` files let WordPress load the theme without npm on the
+server. Keep them with the source when committing changes or packaging the
+theme. Leave `node_modules/` out of deployments.
+
+## Add a block
+
+Copy `src/blocks/callout/` to `src/blocks/<slug>/`. Change the block name to
+`blocks/<slug>`, update its title and attributes, and rename the
+block-specific classes in the editor, styles, and renderer. WordPress adds
+the wrapper class `wp-block-blocks-<slug>`; name inner elements
+`wp-block-blocks-<slug>__<element>`.
+
+| File | Purpose |
+| --- | --- |
+| `block.json` | Shared block metadata, attributes, and paths to compiled assets. |
+| `index.ts` | Registers the editor component and imports styles. |
+| `admin.tsx` | Controls and markup shown in Gutenberg. |
+| `style.scss` | Styles shared by the frontend and editor canvas. |
+| `admin.scss` | Editor-only rules. If this file is omitted, also remove its import and the `editorStyle` field. |
+| `render-callback.php` | Optional dynamic markup. Use `get_block_wrapper_attributes()` and escape output. |
+
+Use `npm run dev` for watch mode. The build discovers entries from
+`block.json`, copies PHP renderers, and emits the JavaScript, CSS, and script
+dependency manifests into `build/blocks/`. WordPress registers the compiled
+metadata recursively on `init`, so adding a block requires no registration
+list. For a static block, remove the `render` field and return markup from
+`save` using `useBlockProps.save()`. For frontend JavaScript, add a
+`front.ts` and set `"viewScript": "file:./front.js"` in the metadata.
+
+`npm run typecheck`, `npm run lint:js`, and `npm run lint:css` check the
+source. `npm run format` applies WordPress JavaScript and JSON formatting.
+Webpack and TypeScript both resolve `@blocks/…` from `src/blocks/`.
+
+## Patterns and frontend behavior
+
+Find **Intro with action** under Patterns in the inserter. WordPress discovers
+the pattern file in `patterns/`. It composes the core Group, Heading,
+Paragraph, and Buttons blocks so editors can change the copy and link with
+the usual block controls.
+
+Insert **Disclosure Group** to start with two core Details blocks. Its
+`front.ts` is built as `front.js` and registered through `viewScript`.
+On the frontend it adds an expand or collapse button to groups of at least
+two Details blocks with no names set. Individual Details controls work on
+their own with JavaScript disabled. Named Details keep their native grouping
+behavior.
+
+## Gutenberg smoke test
+
+Use a disposable WordPress site with Forma active, an English editor,
+and an account that can publish and delete pages. From the theme directory,
+after `npm ci` and `npm run build`, install Chromium and run the test:
+
+```sh
+PLAYWRIGHT_BROWSERS_PATH=0 npm exec -- playwright install chromium
+export WP_BASE_URL=http://localhost:8080/
+export WP_USERNAME=admin
+read -rsp 'WordPress password: ' WP_PASSWORD
+export WP_PASSWORD
+PLAYWRIGHT_BROWSERS_PATH=0 npm run test:smoke
+```
+
+The test inserts the theme pattern, edits a Callout in the Gutenberg iframe,
+reloads the editor, and checks the published page as a visitor. It also
+checks that the Disclosure Group works, that the script is absent on a
+page without the block, and that individual Details work with JavaScript
+disabled. The test deletes the pages it creates.
+
+## Release
+
+Tag a version (for example `git tag v1.1.0 && git push --tags`) so
+`composer create-project` can install it. Keep `Version` in `style.css` and
+`version` in `package.json` in step with the tag. Commit `build/` with each
+release so a new project works before its first `npm run build`.
+
+## Style ownership
+
+`theme.json` owns the theme's content widths and uses WordPress's spacing
+preset for the page inset. Callout inherits typography and text color, and
+uses the same spacing preset for its inset. Its leading border and paragraph
+spacing belong to the block; its editor-only minimum height keeps an empty
+message editable.
+
+The pattern and Disclosure Group use native block markup. Core owns the
+Group layout, Details appearance, and button styling. The Disclosure Group
+uses the existing `wp-element-button` class for its frontend button and
+adds no stylesheet.

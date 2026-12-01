@@ -1,0 +1,10 @@
+{
+	"name": "dmitri-daranuta/forma",
+	"type": "wordpress-theme",
+	"description": "A classic WordPress starter theme with one folder per Gutenberg block.",
+	"keywords": [ "wordpress", "theme", "gutenberg", "boilerplate" ],
+	"homepage": "https://github.com/dmitri-daranuta/forma",
+	"require": {
+		"php": ">=7.4"
+	}
+}

@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.6/block.json",
+	"apiVersion": 3,
+	"name": "blocks/callout",
+	"version": "1.0.0",
+	"title": "Callout",
+	"category": "text",
+	"icon": "format-status",
+	"description": "Highlight a short message.",
+	"textdomain": "forma",
+	"attributes": {
+		"message": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"editorStyle": "file:./index.css",
+	"render": "file:./render-callback.php"
+}
