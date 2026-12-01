@@ -2,9 +2,37 @@
 	"name": "dmitri-daranuta/forma",
 	"type": "wordpress-theme",
 	"description": "A classic WordPress starter theme with one folder per Gutenberg block.",
-	"keywords": [ "wordpress", "theme", "gutenberg", "boilerplate" ],
+	"keywords": [
+		"wordpress",
+		"theme",
+		"gutenberg",
+		"boilerplate"
+	],
 	"homepage": "https://github.com/dmitri-daranuta/forma",
+	"license": "GPL-2.0-or-later",
 	"require": {
 		"php": ">=7.4"
+	},
+	"require-dev": {
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+		"phpcompatibility/phpcompatibility-wp": "^2.1",
+		"wp-cli/i18n-command": "^2.7",
+		"wp-coding-standards/wpcs": "^3.1"
+	},
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		},
+		"platform": {
+			"php": "7.4"
+		},
+		"sort-packages": true
+	},
+	"scripts": {
+		"lint:php": "phpcs",
+		"format:php": "phpcbf",
+		"make-pot": "wp i18n make-pot . languages/forma.pot --domain=forma --exclude=node_modules,vendor,src,tests",
+		"make-mo": "wp i18n make-mo languages",
+		"make-json": "wp i18n make-json languages"
 	}
 }

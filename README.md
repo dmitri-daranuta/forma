@@ -13,7 +13,8 @@ composer create-project dmitri-daranuta/forma my-theme --repository='{"type":"vc
 ```
 
 The copy has no link back to Forma. Change `Theme Name` and `Description` in
-`style.css`, and `name` in `package.json` and `composer.json`. Nothing else
+`style.css`, `name` in `package.json` and `composer.json`, and replace
+`screenshot.png` (1200×900). Nothing else
 needs renaming: PHP code lives in the `Forma` namespace, blocks use the
 `blocks/` namespace, and strings use the `forma` text domain. If you want
 project-specific identifiers, change them before any content is saved,
@@ -65,9 +66,43 @@ list. For a static block, remove the `render` field and return markup from
 `save` using `useBlockProps.save()`. For frontend JavaScript, add a
 `front.ts` and set `"viewScript": "file:./front.js"` in the metadata.
 
+## Checks
+
 `npm run typecheck`, `npm run lint:js`, and `npm run lint:css` check the
 source. `npm run format` applies WordPress JavaScript and JSON formatting.
 Webpack and TypeScript both resolve `@blocks/…` from `src/blocks/`.
+
+PHP follows the WordPress Coding Standards and is checked for PHP 7.4
+compatibility. `composer install` adds the tools, then:
+
+```sh
+composer lint:php    # report violations
+composer format:php  # fix what can be fixed automatically
+```
+
+The rules live in `phpcs.xml.dist`; a local `phpcs.xml` overrides them.
+`.editorconfig` sets tabs, LF line endings and final newlines for editors.
+
+GitHub Actions (`.github/workflows/ci.yml`) runs the build, typecheck, JS and
+CSS lint, `composer validate`, a PHP 7.4 syntax check and PHPCS on every push
+to `main`, every `v*` tag and every pull request.
+
+## Translations
+
+Strings use the `forma` text domain. The theme loads PHP translations and the
+blocks' JavaScript translations from `languages/`. The Composer scripts use
+WP-CLI's i18n command, which needs PHP's `mbstring` extension:
+
+```sh
+npm run build          # make-pot reads strings from the compiled JavaScript
+composer make-pot      # update languages/forma.pot
+composer make-mo       # compile languages/<locale>.po into .mo files
+composer make-json     # create the JSON files the block scripts load
+```
+
+Translate `forma.pot` into `languages/<locale>.po` (for example `de_DE.po`),
+then run `make-mo` and `make-json`. Commit the `.pot`, `.po`, `.mo` and
+`.json` files.
 
 ## Patterns and frontend behavior
 
@@ -108,9 +143,13 @@ disabled. The test deletes the pages it creates.
 
 Tag a version (for example `git tag v1.1.0 && git push --tags`) so
 `composer create-project` can install it. Keep `Version` in `style.css` and
-`version` in `package.json` in step with the tag. Run `npm run build`,
-`npm run typecheck`, `npm run lint:js` and `npm run lint:css` before
-tagging.
+`version` in `package.json` in step with the tag. Wait for CI to pass on
+`main`, and run `composer make-pot` if strings changed, before tagging.
+
+## License
+
+Forma is licensed under the GNU General Public License v2 or later. See
+`LICENSE`.
 
 ## Style ownership
 

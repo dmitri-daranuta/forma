@@ -2,6 +2,7 @@
 	"name": "forma",
 	"version": "1.0.0",
 	"private": true,
+	"license": "GPL-2.0-or-later",
 	"description": "A classic WordPress starter theme with one folder per Gutenberg block.",
 	"engines": {
 		"node": "^22.11.0 || ^24.0.0",

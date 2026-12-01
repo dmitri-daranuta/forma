@@ -1,3 +1,11 @@
+<?php
+/**
+ * Site header: document head and opening body markup.
+ *
+ * @package Forma
+ */
+
+?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
 <head>

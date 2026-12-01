@@ -1,0 +1,95 @@
+# Copyright (C) 2026 
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Forma 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/.forma-pot-tmp\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-01T12:20:09+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: forma\n"
+
+#. Theme Name of the theme
+#: style.css:2
+msgid "Forma"
+msgstr ""
+
+#. Description of the theme
+#: style.css:3
+msgid "A classic starter theme with one folder per Gutenberg block."
+msgstr ""
+
+#: index.php:27
+msgid "Nothing found."
+msgstr ""
+
+#: patterns/intro-with-action.php:3
+msgctxt "Pattern title"
+msgid "Intro with action"
+msgstr ""
+
+#: patterns/intro-with-action.php:6
+msgctxt "Pattern description"
+msgid "Introduce a topic and give readers a next step."
+msgstr ""
+
+#: patterns/intro-with-action.php:15
+msgid "Explore the site"
+msgstr ""
+
+#: patterns/intro-with-action.php:19
+msgid "Introduce a topic and point readers toward the next step."
+msgstr ""
+
+#: patterns/intro-with-action.php:25
+msgid "Visit the homepage"
+msgstr ""
+
+#: build/blocks/callout/index.js:1
+msgid "Callout message"
+msgstr ""
+
+#: build/blocks/callout/index.js:1
+msgid "Write a callout…"
+msgstr ""
+
+#: build/blocks/disclosure-group/front.js:1
+msgid "Collapse all details"
+msgstr ""
+
+#: build/blocks/disclosure-group/front.js:1
+msgid "Expand all details"
+msgstr ""
+
+#: build/blocks/disclosure-group/index.js:1
+msgid "First detail"
+msgstr ""
+
+#: build/blocks/disclosure-group/index.js:1
+msgid "Second detail"
+msgstr ""
+
+#: build/blocks/callout/block.json
+msgctxt "block title"
+msgid "Callout"
+msgstr ""
+
+#: build/blocks/callout/block.json
+msgctxt "block description"
+msgid "Highlight a short message."
+msgstr ""
+
+#: build/blocks/disclosure-group/block.json
+msgctxt "block title"
+msgid "Disclosure Group"
+msgstr ""
+
+#: build/blocks/disclosure-group/block.json
+msgctxt "block description"
+msgid "Group Details blocks so readers can expand or collapse them together."
+msgstr ""
