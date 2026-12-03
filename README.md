@@ -44,6 +44,24 @@ your deployment pipeline, or commit `build/` in the project repository if the
 server has no build step. Deploy `build/` with the theme and leave
 `node_modules/` out.
 
+## PHP structure
+
+`functions.php` registers an autoloader for the `Qelvo` namespace and calls
+each class's `register()` method, which adds its hooks:
+
+| Class | File | Purpose |
+| --- | --- | --- |
+| `Qelvo\Core\Setup` | `inc/core/class-setup.php` | Translations and theme supports. |
+| `Qelvo\Core\Assets` | `inc/core/class-assets.php` | Global frontend styles. |
+| `Qelvo\Blocks\Registration` | `inc/blocks/class-registration.php` | Registers the compiled blocks. |
+
+The autoloader maps the namespace after `Qelvo\` to a folder under `inc/` and
+the class name to a `class-*.php` file, in lower case with underscores turned
+into hyphens: `Qelvo\Some_Dir\Some_Class` → `inc/some-dir/class-some-class.php`.
+A new class in the right place needs no `require`; add its `register()` call
+to `functions.php` if it hooks into WordPress. Composer's autoloader is not
+used at runtime, so `vendor/` stays a development dependency.
+
 ## Add a block
 
 Copy `src/blocks/callout/` to `src/blocks/<slug>/`. Change the block name to

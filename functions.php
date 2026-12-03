@@ -1,6 +1,6 @@
 <?php
 /**
- * Theme setup.
+ * Theme bootstrap.
  *
  * @package Qelvo
  */
@@ -9,24 +9,28 @@ namespace Qelvo;
 
 defined( 'ABSPATH' ) || exit;
 
-require_once __DIR__ . '/inc/blocks.php';
-
-/**
- * Load translations and register theme supports.
+/*
+ * Map Qelvo\Blocks\Registration → inc/blocks/class-registration.php.
+ * Underscores become hyphens in folder and file names, so
+ * Qelvo\Some_Dir\Some_Class → inc/some-dir/class-some-class.php.
  */
-function setup() {
-	load_theme_textdomain( 'qelvo', get_template_directory() . '/languages' );
+spl_autoload_register(
+	static function ( $class_name ) {
+		if ( 0 !== strpos( $class_name, __NAMESPACE__ . '\\' ) ) {
+			return;
+		}
 
-	add_theme_support( 'title-tag' );
-	add_theme_support( 'wp-block-styles' );
-	add_theme_support( 'responsive-embeds' );
-}
-add_action( 'after_setup_theme', __NAMESPACE__ . '\\setup' );
+		$parts = explode( '\\', substr( $class_name, strlen( __NAMESPACE__ ) + 1 ) );
+		$name  = array_pop( $parts );
+		$dir   = $parts ? strtolower( str_replace( '_', '-', implode( '/', $parts ) ) ) . '/' : '';
+		$file  = __DIR__ . '/inc/' . $dir . 'class-' . strtolower( str_replace( '_', '-', $name ) ) . '.php';
 
-/**
- * Enqueue style.css, which holds the theme's global rules.
- */
-function enqueue_styles() {
-	wp_enqueue_style( 'qelvo', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
-}
-add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\\enqueue_styles' );
+		if ( is_readable( $file ) ) {
+			require $file;
+		}
+	}
+);
+
+Core\Setup::register();
+Core\Assets::register();
+Blocks\Registration::register();
