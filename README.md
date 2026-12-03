@@ -1,4 +1,4 @@
-# Forma
+# Qelvo
 
 A standalone classic WordPress theme that keeps each Gutenberg block in its
 own folder. It requires WordPress 6.8+ and PHP 7.4+.
@@ -9,14 +9,17 @@ Create a new theme from a tagged release with Composer, replacing `my-theme`
 with the folder name you want in `wp-content/themes/`:
 
 ```sh
-composer create-project dmitri-daranuta/forma my-theme --repository='{"type":"vcs","url":"https://github.com/dmitri-daranuta/forma.git"}'
+composer create-project dmitri-daranuta/qelvo my-theme --repository='{"type":"vcs","url":"https://github.com/dmitri-daranuta/qelvo.git"}'
 ```
 
-The copy has no link back to Forma. Change `Theme Name` and `Description` in
-`style.css`, `name` in `package.json` and `composer.json`, and replace
-`screenshot.png` (1200×900). Nothing else
-needs renaming: PHP code lives in the `Forma` namespace, blocks use the
-`blocks/` namespace, and strings use the `forma` text domain. If you want
+The copy has no link back to Qelvo. Change `Theme Name`, `Description`,
+`Author` and `Author URI` in `style.css`, `name` in `package.json` and
+`composer.json`, `authors` in `composer.json`, and replace
+`screenshot.png` (1200×900). Change `Update URI` in `style.css` along with
+`Theme Name`, pointing it at your project's repository: it stops WordPress
+from offering a wordpress.org theme with the same folder name as an update
+that would overwrite yours. Nothing else needs renaming: PHP code lives in the `Qelvo` namespace, blocks use the
+`qelvo/` namespace, and strings use the `qelvo` text domain. If you want
 project-specific identifiers, change them before any content is saved,
 because block names are stored in post content.
 
@@ -33,7 +36,7 @@ npm ci
 npm run build
 ```
 
-Activate **Forma** under **Appearance → Themes** on a development
+Activate **Qelvo** under **Appearance → Themes** on a development
 site. Insert **Callout** in Gutenberg, enter a message, and preview the page.
 The example saves its message as a block attribute and renders it in PHP.
 `build/` is generated and ignored by Git. Run `npm ci && npm run build` in
@@ -44,10 +47,10 @@ server has no build step. Deploy `build/` with the theme and leave
 ## Add a block
 
 Copy `src/blocks/callout/` to `src/blocks/<slug>/`. Change the block name to
-`blocks/<slug>`, update its title and attributes, and rename the
+`qelvo/<slug>`, update its title and attributes, and rename the
 block-specific classes in the editor, styles, and renderer. WordPress adds
-the wrapper class `wp-block-blocks-<slug>`; name inner elements
-`wp-block-blocks-<slug>__<element>`.
+the wrapper class `wp-block-qelvo-<slug>`; name inner elements
+`wp-block-qelvo-<slug>__<element>`.
 
 | File | Purpose |
 | --- | --- |
@@ -94,18 +97,18 @@ to `main`, every `v*` tag and every pull request.
 
 ## Translations
 
-Strings use the `forma` text domain. The theme loads PHP translations and the
+Strings use the `qelvo` text domain. The theme loads PHP translations and the
 blocks' JavaScript translations from `languages/`. The Composer scripts use
 WP-CLI's i18n command, which needs PHP's `mbstring` extension:
 
 ```sh
 npm run build          # make-pot reads strings from the compiled JavaScript
-composer make-pot      # update languages/forma.pot
+composer make-pot      # update languages/qelvo.pot
 composer make-mo       # compile languages/<locale>.po into .mo files
 composer make-json     # create the JSON files the block scripts load
 ```
 
-Translate `forma.pot` into `languages/<locale>.po` (for example `de_DE.po`),
+Translate `qelvo.pot` into `languages/<locale>.po` (for example `de_DE.po`),
 then run `make-mo` and `make-json`. Commit the `.pot`, `.po`, `.mo` and
 `.json` files.
 
@@ -127,7 +130,7 @@ behavior.
 
 ## Gutenberg smoke test
 
-Use a disposable WordPress site with Forma active, an English editor,
+Use a disposable WordPress site with Qelvo active, an English editor,
 and an account that can publish and delete pages. From the theme directory,
 after `npm ci` and `npm run build`, install Chromium and run the test:
 
@@ -155,7 +158,7 @@ Tag a version (for example `git tag v1.1.0 && git push --tags`) so
 
 ## License
 
-Forma is licensed under the GNU General Public License v2 or later. See
+Qelvo is licensed under the GNU General Public License v2 or later. See
 `LICENSE`.
 
 ## Style ownership

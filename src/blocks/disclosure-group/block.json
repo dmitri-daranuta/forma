@@ -1,13 +1,13 @@
 {
 	"$schema": "https://schemas.wp.org/wp/6.8/block.json",
 	"apiVersion": 3,
-	"name": "blocks/disclosure-group",
+	"name": "qelvo/disclosure-group",
 	"version": "1.0.0",
 	"title": "Disclosure Group",
 	"category": "design",
 	"icon": "list-view",
 	"description": "Group Details blocks so readers can expand or collapse them together.",
-	"textdomain": "forma",
+	"textdomain": "qelvo",
 	"allowedBlocks": [ "core/details" ],
 	"attributes": {},
 	"supports": {

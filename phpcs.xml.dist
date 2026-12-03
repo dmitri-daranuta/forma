@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<ruleset name="Forma">
-	<description>WordPress Coding Standards for the Forma theme.</description>
+<ruleset name="Qelvo">
+	<description>WordPress Coding Standards for the Qelvo theme.</description>
 
 	<file>.</file>
 	<exclude-pattern>/build/*</exclude-pattern>
@@ -21,7 +21,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="forma"/>
+				<element value="qelvo"/>
 			</property>
 		</properties>
 	</rule>
@@ -29,7 +29,7 @@
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 		<properties>
 			<property name="prefixes" type="array">
-				<element value="forma"/>
+				<element value="qelvo"/>
 			</property>
 		</properties>
 	</rule>

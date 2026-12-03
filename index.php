@@ -2,7 +2,7 @@
 /**
  * Fallback template for posts, pages, and archives.
  *
- * @package Forma
+ * @package Qelvo
  */
 
 get_header();
@@ -24,7 +24,7 @@ get_header();
 		<?php endwhile; ?>
 		<?php the_posts_pagination(); ?>
 	<?php else : ?>
-		<p><?php esc_html_e( 'Nothing found.', 'forma' ); ?></p>
+		<p><?php esc_html_e( 'Nothing found.', 'qelvo' ); ?></p>
 	<?php endif; ?>
 </main>
 <?php

@@ -1,5 +1,5 @@
 document
-	.querySelectorAll< HTMLElement >( '.wp-block-blocks-disclosure-group' )
+	.querySelectorAll< HTMLElement >( '.wp-block-qelvo-disclosure-group' )
 	.forEach( ( group ) => {
 		// The block's render callback adds translated labels.
 		const {

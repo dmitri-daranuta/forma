@@ -2,10 +2,10 @@
 /**
  * Register blocks from the compiled build tree.
  *
- * @package Forma
+ * @package Qelvo
  */
 
-namespace Forma;
+namespace Qelvo;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -57,6 +57,6 @@ function set_script_translations( $block_type ) {
 			continue;
 		}
 
-		wp_set_script_translations( $handle, 'forma', get_template_directory() . '/languages' );
+		wp_set_script_translations( $handle, 'qelvo', get_template_directory() . '/languages' );
 	}
 }

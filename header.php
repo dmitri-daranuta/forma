@@ -2,7 +2,7 @@
 /**
  * Site header: document head and opening body markup.
  *
- * @package Forma
+ * @package Qelvo
  */
 
 ?>
@@ -15,7 +15,7 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-<a class="skip-link" href="#main"><?php esc_html_e( 'Skip to content', 'forma' ); ?></a>
+<a class="skip-link" href="#main"><?php esc_html_e( 'Skip to content', 'qelvo' ); ?></a>
 <header class="is-layout-constrained">
 	<p><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php bloginfo( 'name' ); ?></a></p>
 </header>

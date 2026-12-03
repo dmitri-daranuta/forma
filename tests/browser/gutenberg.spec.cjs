@@ -28,7 +28,7 @@ test( 'authors in Gutenberg and loads the disclosure script only where used', as
 	const postIds = [ postId ];
 
 	try {
-		const title = 'Forma smoke ' + Date.now();
+		const title = 'Qelvo smoke ' + Date.now();
 		const message = 'Saved from the Gutenberg iframe.';
 		const canvas = page.frameLocator( 'iframe[name="editor-canvas"]' );
 		await expect( canvas.locator( 'body' ) ).toBeVisible();
@@ -49,7 +49,7 @@ test( 'authors in Gutenberg and loads the disclosure script only where used', as
 				.resolveSelect( 'core' )
 				.getBlockPatterns();
 			const pattern = patterns.find(
-				( item ) => item.name === 'forma/intro-with-action'
+				( item ) => item.name === 'qelvo/intro-with-action'
 			);
 			if ( ! pattern ) {
 				throw new Error(
@@ -59,13 +59,13 @@ test( 'authors in Gutenberg and loads the disclosure script only where used', as
 			data.dispatch( 'core/editor' ).editPost( { title: postTitle } );
 			data.dispatch( 'core/block-editor' ).insertBlocks( [
 				...blocks.parse( pattern.content ),
-				blocks.createBlock( 'blocks/callout' ),
-				blocks.createBlock( 'blocks/disclosure-group' ),
+				blocks.createBlock( 'qelvo/callout' ),
+				blocks.createBlock( 'qelvo/disclosure-group' ),
 			] );
 		}, title );
 
 		const callout = canvas.getByLabel( 'Callout message' );
-		const details = '.wp-block-blocks-disclosure-group > details';
+		const details = '.wp-block-qelvo-disclosure-group > details';
 		await expect(
 			canvas.getByText( 'Explore the site', { exact: true } )
 		).toBeVisible();
@@ -101,7 +101,7 @@ test( 'authors in Gutenberg and loads the disclosure script only where used', as
 				visitor.getByRole( 'heading', { name: title, exact: true } )
 			).toBeVisible();
 			await expect(
-				visitor.locator( '.wp-block-blocks-callout__message' )
+				visitor.locator( '.wp-block-qelvo-callout__message' )
 			).toHaveText( message );
 			await expect(
 				visitor.getByRole( 'link', { name: 'Visit the homepage' } )

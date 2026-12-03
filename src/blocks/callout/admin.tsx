@@ -16,9 +16,9 @@ export default function Edit( {
 		<div { ...blockProps }>
 			<RichText
 				tagName="p"
-				className="wp-block-blocks-callout__message"
-				aria-label={ __( 'Callout message', 'forma' ) }
-				placeholder={ __( 'Write a callout…', 'forma' ) }
+				className="wp-block-qelvo-callout__message"
+				aria-label={ __( 'Callout message', 'qelvo' ) }
+				placeholder={ __( 'Write a callout…', 'qelvo' ) }
 				value={ message }
 				onChange={ ( value ) => setAttributes( { message: value } ) }
 			/>

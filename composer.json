@@ -1,5 +1,5 @@
 {
-	"name": "dmitri-daranuta/forma",
+	"name": "dmitri-daranuta/qelvo",
 	"type": "wordpress-theme",
 	"description": "A classic WordPress starter theme with one folder per Gutenberg block.",
 	"keywords": [
@@ -8,8 +8,14 @@
 		"gutenberg",
 		"boilerplate"
 	],
-	"homepage": "https://github.com/dmitri-daranuta/forma",
+	"homepage": "https://github.com/dmitri-daranuta/qelvo",
 	"license": "GPL-2.0-or-later",
+	"authors": [
+		{
+			"name": "Dmitri Daranuta",
+			"homepage": "https://github.com/dmitri-daranuta"
+		}
+	],
 	"require": {
 		"php": ">=7.4"
 	},
@@ -31,7 +37,7 @@
 	"scripts": {
 		"lint:php": "phpcs",
 		"format:php": "phpcbf",
-		"make-pot": "wp i18n make-pot . languages/forma.pot --domain=forma --exclude=node_modules,vendor,src,tests",
+		"make-pot": "wp i18n make-pot . languages/qelvo.pot --domain=qelvo --exclude=node_modules,vendor,src,tests",
 		"make-mo": "wp i18n make-mo languages",
 		"make-json": "wp i18n make-json languages"
 	}

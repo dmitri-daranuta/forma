@@ -2,7 +2,7 @@
 /**
  * Site footer: closing body markup.
  *
- * @package Forma
+ * @package Qelvo
  */
 
 wp_footer();

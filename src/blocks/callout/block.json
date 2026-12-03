@@ -1,13 +1,13 @@
 {
 	"$schema": "https://schemas.wp.org/wp/6.8/block.json",
 	"apiVersion": 3,
-	"name": "blocks/callout",
+	"name": "qelvo/callout",
 	"version": "1.0.0",
 	"title": "Callout",
 	"category": "text",
 	"icon": "format-status",
 	"description": "Highlight a short message.",
-	"textdomain": "forma",
+	"textdomain": "qelvo",
 	"attributes": {
 		"message": {
 			"type": "string",

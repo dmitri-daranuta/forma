@@ -8,8 +8,8 @@ export function Edit() {
 	const innerBlocksProps = useInnerBlocksProps( blockProps, {
 		allowedBlocks: metadata.allowedBlocks,
 		template: [
-			[ 'core/details', { summary: __( 'First detail', 'forma' ) } ],
-			[ 'core/details', { summary: __( 'Second detail', 'forma' ) } ],
+			[ 'core/details', { summary: __( 'First detail', 'qelvo' ) } ],
+			[ 'core/details', { summary: __( 'Second detail', 'qelvo' ) } ],
 		],
 	} );
 

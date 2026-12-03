@@ -4,16 +4,16 @@
  *
  * The frontend script reads these attributes, so it needs no wp-i18n.
  *
- * @package Forma
+ * @package Qelvo
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$forma_markup = new WP_HTML_Tag_Processor( $content );
+$qelvo_markup = new WP_HTML_Tag_Processor( $content );
 
-if ( $forma_markup->next_tag() ) {
-	$forma_markup->set_attribute( 'data-expand-label', __( 'Expand all details', 'forma' ) );
-	$forma_markup->set_attribute( 'data-collapse-label', __( 'Collapse all details', 'forma' ) );
+if ( $qelvo_markup->next_tag() ) {
+	$qelvo_markup->set_attribute( 'data-expand-label', __( 'Expand all details', 'qelvo' ) );
+	$qelvo_markup->set_attribute( 'data-collapse-label', __( 'Collapse all details', 'qelvo' ) );
 }
 
-echo $forma_markup->get_updated_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Saved block markup; the processor escapes the added attributes.
+echo $qelvo_markup->get_updated_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Saved block markup; the processor escapes the added attributes.
