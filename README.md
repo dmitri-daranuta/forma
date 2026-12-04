@@ -51,7 +51,7 @@ each class's `register()` method, which adds its hooks:
 
 | Class | File | Purpose |
 | --- | --- | --- |
-| `Qelvo\Core\Setup` | `inc/core/class-setup.php` | Translations, theme supports and the editor stylesheet. |
+| `Qelvo\Core\Setup` | `inc/core/class-setup.php` | Translations, theme supports (feed links, post thumbnails, custom logo, HTML5 markup), the `primary` and `footer` menu locations, and the editor stylesheet. |
 | `Qelvo\Core\Assets` | `inc/core/class-assets.php` | Enqueues the compiled global stylesheet, `build/styles/main.css`. |
 | `Qelvo\Blocks\Registration` | `inc/blocks/class-registration.php` | Registers the compiled blocks. |
 
