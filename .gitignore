@@ -2,3 +2,4 @@
 /vendor/
 /build/
 /tests/browser/output/
+/.wp-env.override.json
