@@ -262,7 +262,13 @@ page without the block, and that individual Details work with JavaScript
 disabled. `alignment.spec.cjs` creates a page with a paragraph, a wide Group
 and a full Group, and checks their widths and positions at a 1440px viewport,
 the site title's alignment with the content column, and the post width on a
-search listing. The tests run one at a time and delete the pages they create.
+search listing. `basics.spec.cjs` assigns a menu to `primary` through the
+REST API and checks the labelled header `<nav>`, then removes it and checks
+that no `<nav>` is printed. It also checks the 404 status, heading and search
+form, an empty search, the comment form on a post with comments open, and
+that every page it visits has exactly one `<h1>`, `<main>`, banner and
+content info landmark. The tests run one at a time and delete the pages,
+posts and menus they create.
 
 ## Release
 
