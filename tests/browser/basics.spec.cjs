@@ -96,10 +96,10 @@ test( 'renders menus, the 404 and search views, and comments', async ( {
 			).toHaveCount( 0 );
 			await expectPageStructure( visitor );
 
-			// 404.
-			const missing = await visitor.goto(
-				'qelvo-missing-page-' + stamp + '/'
-			);
+			// 404. A query for a missing post reaches WordPress with plain and
+			// pretty permalinks alike; an unknown path may be answered by the
+			// web server itself when permalinks are plain.
+			const missing = await visitor.goto( '?p=' + ( postId + 100000 ) );
 			expect( missing.status() ).toBe( 404 );
 			await expect(
 				visitor.getByRole( 'heading', {

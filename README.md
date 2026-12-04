@@ -278,6 +278,7 @@ its older run.
 | --- | --- |
 | `assets` | `npm ci`, build, typecheck, JS and CSS lint. |
 | `php` | On PHP 7.4, 8.1, 8.3 and 8.4: `composer validate`, `composer install` and `php -l` on every theme PHP file. PHPCS runs once, on 7.4; `PHPCompatibilityWP` with `testVersion 7.4-` already checks every newer version. |
+| `e2e` | After `assets` passes: the browser tests (see "Browser tests") on wp-env, once with WordPress 6.8 and PHP 7.4 (the minimum supported) and once with the latest WordPress and PHP 8.4. Traces and screenshots are uploaded as an artifact when a run fails. |
 
 ## Translations
 
@@ -312,11 +313,41 @@ two Details blocks with no names set. Individual Details controls work on
 their own with JavaScript disabled. Named Details keep their native grouping
 behavior.
 
-## Gutenberg smoke test
+## Browser tests
 
-Use a disposable WordPress site with Qelvo active, an English editor,
-and an account that can publish and delete pages. From the theme directory,
-after `npm ci` and `npm run build`, install Chromium and run the tests:
+The Playwright tests in `tests/browser/` run against a real WordPress site as
+an administrator and as a visitor. They create the pages, posts and menus they
+need through the REST API, delete them afterwards, and run one at a time.
+
+### With wp-env
+
+`@wordpress/env` starts WordPress in Docker with Qelvo mapped to
+`wp-content/themes/qelvo` and activated (`.wp-env.json`). With Docker running,
+from the theme directory:
+
+```sh
+npm ci
+npm run build
+npx playwright install chromium
+npm run env:start   # http://localhost:8888, user admin, password password
+npm run test:e2e
+npm run env:stop
+```
+
+`test:e2e` uses wp-env's public local defaults unless `WP_BASE_URL`,
+`WP_USERNAME` or `WP_PASSWORD` are set; extra arguments go to Playwright, for
+example `npm run test:e2e -- tokens`. `npm run env:clean` resets the
+databases. To test other versions, set `WP_ENV_CORE` (a source such as
+`https://wordpress.org/wordpress-6.8.13.zip`; empty means the latest release)
+and `WP_ENV_PHP_VERSION` (for example `7.4`) before `env:start`, and run
+`env:clean` when moving between WordPress versions, because a database from a
+newer version asks for an update. Keep personal settings in
+`.wp-env.override.json`, which Git ignores.
+
+### Against another site
+
+Use a disposable WordPress site with Qelvo active, an English editor, and an
+account that can publish and delete pages:
 
 ```sh
 PLAYWRIGHT_BROWSERS_PATH=0 npm exec -- playwright install chromium
@@ -327,23 +358,24 @@ export WP_PASSWORD
 PLAYWRIGHT_BROWSERS_PATH=0 npm run test:smoke
 ```
 
-The test inserts the theme pattern, edits a Callout in the Gutenberg iframe,
-reloads the editor, and checks the published page as a visitor. It also
-checks that the Disclosure Group works, that the script is absent on a
-page without the block, and that individual Details work with JavaScript
-disabled. `alignment.spec.cjs` creates a page with a paragraph, a wide Group
-and a full Group, and checks their widths and positions at a 1440px viewport,
-the site title's alignment with the content column, and the post width on a
-search listing. `basics.spec.cjs` assigns a menu to `primary` through the
-REST API and checks the labelled header `<nav>`, then removes it and checks
-that no `<nav>` is printed. It also checks the 404 status, heading and search
-form, an empty search, the comment form on a post with comments open, and
-that every page it visits has exactly one `<h1>`, `<main>`, banner and
-content info landmark. `tokens.spec.cjs` checks that the page uses the theme's color, spacing and
-font-size presets for the background, text, links and buttons, and that the
-editor offers only the theme's presets. The tests run one at a time and
-delete the pages,
-posts and menus they create.
+### What they check
+
+- `gutenberg.spec.cjs` inserts the theme pattern, edits a Callout in the
+  Gutenberg iframe, reloads the editor, and checks the published page as a
+  visitor. It also checks that the Disclosure Group works, that its script is
+  absent on a page without the block, and that individual Details work with
+  JavaScript disabled.
+- `alignment.spec.cjs` checks the widths and positions of a paragraph, a wide
+  Group and a full Group at a 1440px viewport, the site title's alignment with
+  the content column, and the post width on a search listing.
+- `basics.spec.cjs` assigns a menu to `primary` and checks the labelled header
+  `<nav>`, then removes it and checks that no `<nav>` is printed. It also
+  checks the 404 view, an empty search, the comment form on a post with
+  comments open, and that every page has exactly one `<h1>`, `<main>`, banner
+  and content info landmark.
+- `tokens.spec.cjs` checks that the page uses the theme's color, spacing and
+  font-size presets for the background, text, links and buttons, and that the
+  editor offers only the theme's presets.
 
 ## Release
 
