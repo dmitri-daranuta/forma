@@ -1,6 +1,6 @@
 <?php
 /**
- * Fallback template for posts, pages, and archives.
+ * Fallback template for posts, pages, archives and search results.
  *
  * @package Qelvo
  */
@@ -15,23 +15,31 @@ get_header();
  */
 ?>
 <main id="main"<?php echo is_singular() ? '' : ' class="is-layout-constrained has-global-padding"'; ?>>
+	<?php if ( is_archive() ) : ?>
+		<?php the_archive_title( '<h1 class="qelvo-page-title">', '</h1>' ); ?>
+		<?php the_archive_description( '<div class="qelvo-page-description">', '</div>' ); ?>
+	<?php elseif ( is_search() ) : ?>
+		<h1 class="qelvo-page-title">
+			<?php
+			printf(
+				/* translators: %s: search query. */
+				esc_html__( 'Search results for “%s”', 'qelvo' ),
+				esc_html( get_search_query( false ) )
+			);
+			?>
+		</h1>
+	<?php elseif ( is_home() && ! is_front_page() ) : ?>
+		<h1 class="qelvo-page-title"><?php single_post_title(); ?></h1>
+	<?php endif; ?>
+
 	<?php if ( have_posts() ) : ?>
 		<?php while ( have_posts() ) : ?>
 			<?php the_post(); ?>
-			<article id="post-<?php the_ID(); ?>" <?php post_class( is_singular() ? 'is-layout-constrained has-global-padding' : '' ); ?>>
-				<?php if ( is_singular() ) : ?>
-					<?php the_title( '<h1>', '</h1>' ); ?>
-					<?php the_content(); ?>
-					<?php wp_link_pages(); ?>
-				<?php else : ?>
-					<h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
-					<?php the_excerpt(); ?>
-				<?php endif; ?>
-			</article>
+			<?php get_template_part( 'template-parts/content' ); ?>
 		<?php endwhile; ?>
 		<?php the_posts_pagination(); ?>
 	<?php else : ?>
-		<p><?php esc_html_e( 'Nothing found.', 'qelvo' ); ?></p>
+		<?php get_template_part( 'template-parts/content', 'none' ); ?>
 	<?php endif; ?>
 </main>
 <?php

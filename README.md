@@ -62,6 +62,34 @@ A new class in the right place needs no `require`; add its `register()` call
 to `functions.php` if it hooks into WordPress. Composer's autoloader is not
 used at runtime, so `vendor/` stays a development dependency.
 
+## Templates
+
+| File | Purpose |
+| --- | --- |
+| `header.php` | Skip link, site logo or name, and the primary menu. |
+| `footer.php` | Footer menu and the © site info line. |
+| `index.php` | Every view except 404: singular entries, the blog index, archives and search results. It prints the archive or search heading, then the loop. |
+| `template-parts/content.php` | One post: the full entry with its thumbnail and comments on singular views, a summary (thumbnail, title link, date, excerpt) in listings. |
+| `template-parts/content-none.php` | The "nothing found" message, with a search form on search results. |
+| `404.php` | Page not found, with a search form. |
+| `comments.php` | Comment list, pagination and form, loaded by `comments_template()`. |
+
+Archives, search and singular views differ from each other only in their
+heading and in how one post is shown, so `index.php` and the template parts
+cover them without `archive.php`, `search.php` or `singular.php`. Add one of
+those when a view needs markup of its own, and reuse the template parts in it.
+
+Menus print one level of links. Submenus need a disclosure toggle, which
+needs JavaScript the theme doesn't ship yet. A menu location with no menu
+assigned prints no `<nav>` element.
+
+**Headings:** every page has exactly one `<h1>`. Singular views use the post
+or page title, archives the archive title, search results the search heading,
+the 404 page "Page not found", and a separate posts page its page title. The
+front page that lists the latest posts has no title of its own, so only there
+the site name in the header is the `<h1>`; everywhere else it is a `<p>`.
+Post titles in listings are `<h2>`, as are the comments headings.
+
 ## Styles
 
 Global styles are written in SCSS under `src/styles/` and built with the

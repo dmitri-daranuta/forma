@@ -94,7 +94,9 @@ test( 'lays out content, wide and full aligned blocks on the frontend', async ( 
 			const fullText = await visitor
 				.locator( '.qelvo-align-full-text' )
 				.boundingBox();
-			const siteTitle = await visitor.locator( 'header p' ).boundingBox();
+			const siteTitle = await visitor
+				.locator( '.qelvo-header__inner' )
+				.boundingBox();
 
 			// Content width (42rem), centered.
 			expect( Math.abs( normal.width - 42 * rem ) ).toBeLessThanOrEqual(
