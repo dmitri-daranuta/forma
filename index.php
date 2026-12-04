@@ -14,7 +14,7 @@ get_header();
  * out of it, and <main> on listings, which constrains each post as a whole.
  */
 ?>
-<main id="main"<?php echo is_singular() ? '' : ' class="is-layout-constrained has-global-padding"'; ?>>
+<main id="main" tabindex="-1"<?php echo is_singular() ? '' : ' class="is-layout-constrained has-global-padding"'; ?>>
 	<?php if ( is_archive() ) : ?>
 		<?php the_archive_title( '<h1 class="qelvo-page-title">', '</h1>' ); ?>
 		<?php the_archive_description( '<div class="qelvo-page-description">', '</div>' ); ?>
