@@ -8,14 +8,14 @@ const content = `
 <p class="qelvo-align-normal">A paragraph at the content width.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:group {"align":"wide","className":"qelvo-align-wide","backgroundColor":"pale-cyan-blue","layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignwide qelvo-align-wide has-pale-cyan-blue-background-color has-background"><!-- wp:paragraph -->
+<!-- wp:group {"align":"wide","className":"qelvo-align-wide","backgroundColor":"surface","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignwide qelvo-align-wide has-surface-background-color has-background"><!-- wp:paragraph -->
 <p>A group at the wide width.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"full","className":"qelvo-align-full","backgroundColor":"pale-pink","layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull qelvo-align-full has-pale-pink-background-color has-background"><!-- wp:paragraph {"className":"qelvo-align-full-text"} -->
+<!-- wp:group {"align":"full","className":"qelvo-align-full","backgroundColor":"surface","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull qelvo-align-full has-surface-background-color has-background"><!-- wp:paragraph {"className":"qelvo-align-full-text"} -->
 <p class="qelvo-align-full-text">A group at the full width.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->

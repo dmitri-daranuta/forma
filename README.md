@@ -156,6 +156,73 @@ Add a new partial to the matching folder and `@use` it from `main.scss`
 (and from `editor.scss` if it is a base style). `npm run lint:css` checks
 every `.scss` file under `src/`.
 
+## Design tokens
+
+`theme.json` defines the theme's own presets and turns off core's default
+palette, gradients, duotone filters, font sizes and spacing sizes, so the
+editor offers only these. Global SCSS and block styles use the presets
+through their CSS variables; `theme.json` styles use the `var:preset|…` form.
+
+| Preset | Slugs | CSS variable example | Used in |
+| --- | --- | --- | --- |
+| Color | `base`, `surface`, `contrast`, `muted`, `accent`, `accent-contrast` | `var(--wp--preset--color--accent)` | Page background and text, links, buttons, captions, the skip link |
+| Font family | `system-sans`, `monospace` | `var(--wp--preset--font-family--system-sans)` | Body and headings; code, Code and Preformatted blocks |
+| Font size | `small`, `medium`, `large`, `x-large`, `xx-large` | `var(--wp--preset--font-size--small)` | Body (`medium`), `h1`–`h6`, captions, `<small>`, site title, footer |
+| Spacing | `20`, `30`, `40`, `50`, `60`, `70`, `80` | `var(--wp--preset--spacing--40)` | Page inset (`40`), button padding, header, menus, footer, Callout, skip link |
+
+The colors are neutral placeholders. Every text and background pair the
+theme uses meets WCAG 2.2 AA: `contrast` on `base` 17.7:1, `muted` on `base`
+7.7:1, `accent` on `base` 6.7:1 and `accent-contrast` on `accent` 6.7:1
+(`surface` behind any of them stays above 6:1). Links keep their underline,
+because `accent` differs from body text by color alone. Links and buttons get
+a 2px outline on focus. Custom colors stay enabled so editors can pick a
+one-off color; set `settings.color.custom` to `false` to limit them to the
+palette.
+
+Spacing uses `spacingSizes` rather than `spacingScale`: a scale can only
+multiply or add a fixed step, while explicit sizes allow `clamp()` values,
+used here from `50` up so larger gaps shrink on small screens. Font sizes use
+fluid typography with explicit minimum and maximum values from `large` up.
+
+**Replacing the tokens:** change the values (`color`, `fontFamily`, `size`)
+and names in `theme.json`, but keep the slugs. Saved content and block markup
+store presets by slug, for example `has-accent-background-color` or
+`var:preset|spacing|50`, so renaming or removing a slug silently drops those
+styles from existing posts. Add new slugs for new tokens. After changing a
+color, check the contrast pairs above again.
+
+Core's default presets are hidden, not removed: WordPress still prints their
+CSS variables and classes, so content saved with a core preset (for example
+`has-vivid-red-color`) keeps its color.
+
+**Adding a local font:** put a WOFF2 file in the theme, for example
+`assets/fonts/inter-variable.woff2`, and add a family with `fontFace` to
+`settings.typography.fontFamilies`:
+
+```json
+{
+	"slug": "inter",
+	"name": "Inter",
+	"fontFamily": "Inter, system-ui, sans-serif",
+	"fontFace": [
+		{
+			"fontFamily": "Inter",
+			"fontStyle": "normal",
+			"fontWeight": "400 700",
+			"fontDisplay": "swap",
+			"src": [ "file:./assets/fonts/inter-variable.woff2" ]
+		}
+	]
+}
+```
+
+Then point `styles.typography.fontFamily` (or a heading's) at
+`var:preset|font-family|inter`. WordPress prints the `@font-face` rules in
+`<head>` for classic themes too, resolving `file:./` to the theme folder.
+Ship only the weights and styles the design uses: one variable file, or a
+regular and a bold file. `font-display: swap` shows the fallback font until
+the file loads instead of hiding the text.
+
 ## Add a block
 
 Copy `src/blocks/callout/` to `src/blocks/<slug>/`. Change the block name to
@@ -267,7 +334,10 @@ REST API and checks the labelled header `<nav>`, then removes it and checks
 that no `<nav>` is printed. It also checks the 404 status, heading and search
 form, an empty search, the comment form on a post with comments open, and
 that every page it visits has exactly one `<h1>`, `<main>`, banner and
-content info landmark. The tests run one at a time and delete the pages,
+content info landmark. `tokens.spec.cjs` checks that the page uses the theme's color, spacing and
+font-size presets for the background, text, links and buttons, and that the
+editor offers only the theme's presets. The tests run one at a time and
+delete the pages,
 posts and menus they create.
 
 ## Release
@@ -284,8 +354,9 @@ Qelvo is licensed under the GNU General Public License v2 or later. See
 
 ## Style ownership
 
-`theme.json` owns the theme's content and wide widths (42rem and 72rem) and
-uses WordPress's spacing preset for the page inset. It turns on
+`theme.json` owns the theme's design tokens (see "Design tokens"), its
+content and wide widths (42rem and 72rem), and the page inset, which uses the
+`40` spacing preset. It turns on
 `useRootPaddingAwareAlignments`, so core applies the side inset to elements
 with the `has-global-padding` class instead of `body`, and full-width blocks
 reach the viewport edges with negative margins while their content keeps the
