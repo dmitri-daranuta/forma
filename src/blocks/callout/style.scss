@@ -1,6 +1,12 @@
+@use "../../styles/abstracts/breakpoints" as *;
+
 .wp-block-qelvo-callout {
 	border-inline-start: 0.25em solid currentcolor;
 	padding-inline-start: var(--wp--preset--spacing--40);
+
+	@include from(lg) {
+		padding-inline-start: var(--wp--preset--spacing--50);
+	}
 
 	.wp-block-qelvo-callout__message {
 		margin: 0;

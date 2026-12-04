@@ -1,0 +1,10 @@
+// Element typography. Use theme.json presets only; :where() keeps specificity
+// at zero so global styles and blocks can override these rules.
+
+:where(h1, h2, h3, h4, h5, h6) {
+	text-wrap: balance;
+}
+
+:where(small) {
+	font-size: var(--wp--preset--font-size--small);
+}

@@ -30,5 +30,9 @@ final class Setup {
 		add_theme_support( 'title-tag' );
 		add_theme_support( 'wp-block-styles' );
 		add_theme_support( 'responsive-embeds' );
+
+		// Load the compiled global base styles into the block editor canvas.
+		add_theme_support( 'editor-styles' );
+		add_editor_style( 'build/styles/editor.css' );
 	}
 }

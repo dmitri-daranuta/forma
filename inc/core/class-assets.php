@@ -22,9 +22,26 @@ final class Assets {
 	}
 
 	/**
-	 * Enqueue style.css, which holds the theme's global rules.
+	 * Enqueue build/styles/main.css, compiled from src/styles/main.scss.
+	 *
+	 * The theme's style.css holds only its header and is not enqueued. Before the
+	 * first `npm run build` there is no asset file, so nothing is enqueued.
 	 */
 	public static function enqueue_styles() {
-		wp_enqueue_style( 'qelvo', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
+		$asset_file = get_template_directory() . '/build/styles/main.asset.php';
+
+		if ( ! is_readable( $asset_file ) ) {
+			return;
+		}
+
+		$asset = require $asset_file;
+
+		wp_enqueue_style(
+			'qelvo',
+			get_template_directory_uri() . '/build/styles/main.css',
+			array(),
+			isset( $asset['version'] ) ? $asset['version'] : wp_get_theme()->get( 'Version' )
+		);
+		wp_style_add_data( 'qelvo', 'rtl', 'replace' );
 	}
 }

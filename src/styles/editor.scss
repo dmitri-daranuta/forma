@@ -1,0 +1,4 @@
+// Editor entry: compiled to build/styles/editor.css and loaded with
+// add_editor_style(), which scopes it to the editor canvas. Components
+// rendered by PHP templates do not appear in the editor, so only base is used.
+@use "base/typography";

@@ -31,7 +31,8 @@
 		"@wordpress/scripts": "31.0.0",
 		"eslint-import-resolver-typescript": "4.4.4",
 		"prettier": "npm:wp-prettier@3.0.3",
-		"typescript": "5.8.3"
+		"typescript": "5.8.3",
+		"webpack-remove-empty-scripts": "1.1.1"
 	},
 	"prettier": "@wordpress/prettier-config"
 }

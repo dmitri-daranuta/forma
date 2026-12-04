@@ -1,0 +1,21 @@
+// Breakpoints. theme.json has no breakpoint setting, and var() does not work
+// inside media queries, so these stay SCSS values. Outputs no CSS.
+@use "sass:map";
+
+$breakpoints: (
+	md: 48rem,
+	lg: 64rem,
+);
+
+// Emit a min-width media query for a named breakpoint.
+@mixin from($name) {
+
+	@if not map.has-key($breakpoints, $name) {
+
+		@error "Unknown breakpoint `#{$name}`. Use one of: #{map.keys($breakpoints)}.";
+	}
+
+	@media (min-width: map.get($breakpoints, $name)) {
+		@content;
+	}
+}

@@ -51,8 +51,8 @@ each class's `register()` method, which adds its hooks:
 
 | Class | File | Purpose |
 | --- | --- | --- |
-| `Qelvo\Core\Setup` | `inc/core/class-setup.php` | Translations and theme supports. |
-| `Qelvo\Core\Assets` | `inc/core/class-assets.php` | Global frontend styles. |
+| `Qelvo\Core\Setup` | `inc/core/class-setup.php` | Translations, theme supports and the editor stylesheet. |
+| `Qelvo\Core\Assets` | `inc/core/class-assets.php` | Enqueues the compiled global stylesheet, `build/styles/main.css`. |
 | `Qelvo\Blocks\Registration` | `inc/blocks/class-registration.php` | Registers the compiled blocks. |
 
 The autoloader maps the namespace after `Qelvo\` to a folder under `inc/` and
@@ -61,6 +61,59 @@ into hyphens: `Qelvo\Some_Dir\Some_Class` → `inc/some-dir/class-some-class.php
 A new class in the right place needs no `require`; add its `register()` call
 to `functions.php` if it hooks into WordPress. Composer's autoloader is not
 used at runtime, so `vendor/` stays a development dependency.
+
+## Styles
+
+Global styles are written in SCSS under `src/styles/` and built with the
+blocks by `npm run build` and `npm run dev`:
+
+```text
+src/styles/
+├── abstracts/        # variables, mixins, functions: outputs NO CSS
+│   ├── _breakpoints.scss
+│   └── _mixins.scss
+├── base/             # HTML element styles
+│   └── _typography.scss
+├── components/       # parts rendered by PHP templates
+│   └── _skip-link.scss
+├── main.scss         # frontend entry → build/styles/main.css
+└── editor.scss       # editor entry → build/styles/editor.css
+```
+
+`Qelvo\Core\Assets` enqueues `build/styles/main.css` (and `main-rtl.css` for
+right-to-left languages) on the frontend. `Qelvo\Core\Setup` loads
+`build/styles/editor.css` into the editor canvas with `add_editor_style()`,
+so the editor gets the same base styles. `editor.scss` uses `base/` only,
+because PHP-rendered components don't appear in the editor. `webpack.config.js`
+adds both entries to the default `@wordpress/scripts` config and removes the
+empty `.js` files webpack would otherwise emit for them.
+
+| What | Where |
+| --- | --- |
+| Design tokens: colors, fonts, sizes, spacing | `theme.json`, used in SCSS as `var(--wp--preset--…)` |
+| Breakpoints, mixins | `src/styles/abstracts/`. SCSS variables are fine here: `theme.json` has no breakpoints and `var()` doesn't work in media queries. |
+| HTML element styles | `src/styles/base/` |
+| PHP-rendered parts (header, footer, nav) | `src/styles/components/` |
+| Anything that belongs to one block | `src/blocks/<slug>/style.scss`, never the global files |
+| Editor-only rules | The block's `admin.scss`, or `src/styles/editor.scss` for global ones |
+
+Files in `abstracts/` must never output CSS, because every file that uses them
+would get its own copy. Blocks can use them, for example in
+`src/blocks/callout/style.scss`:
+
+```scss
+@use "../../styles/abstracts/breakpoints" as *;
+
+.wp-block-qelvo-callout {
+	@include from(lg) {
+		padding-inline-start: var(--wp--preset--spacing--50);
+	}
+}
+```
+
+Add a new partial to the matching folder and `@use` it from `main.scss`
+(and from `editor.scss` if it is a base style). `npm run lint:css` checks
+every `.scss` file under `src/`.
 
 ## Add a block
 
@@ -193,6 +246,8 @@ uses the existing `wp-element-button` class for its frontend button and
 adds no stylesheet.
 
 `header.php` starts with a "Skip to content" link to `#main`. Its styles live
-in `style.css`, which the theme enqueues for global rules: hidden until it
-receives keyboard focus, then shown at the top of the page. (WordPress prints
-`theme.json` custom CSS only for block themes, so it can't hold these rules.)
+in `src/styles/components/_skip-link.scss` and reach the frontend through
+`build/styles/main.css`: hidden until it receives keyboard focus, then shown
+at the top of the page. (WordPress prints `theme.json` custom CSS only for
+block themes, so it can't hold these rules.) `style.css` holds only the theme
+header and is not enqueued.

@@ -1,0 +1,18 @@
+@use "../abstracts/mixins" as *;
+
+// "Skip to content" link in header.php: hidden until it receives keyboard
+// focus, then shown at the top of the page.
+.skip-link {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	z-index: 100000;
+	padding: 0.75em 1em;
+	background: #fff;
+	color: #000;
+
+	&:not(:focus) {
+
+		@include visually-hidden;
+	}
+}
