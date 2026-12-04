@@ -376,6 +376,16 @@ PLAYWRIGHT_BROWSERS_PATH=0 npm run test:smoke
 - `tokens.spec.cjs` checks that the page uses the theme's color, spacing and
   font-size presets for the background, text, links and buttons, and that the
   editor offers only the theme's presets.
+- `accessibility.spec.cjs` scans the content page (Callout, Disclosure Group
+  and the theme pattern), a post with comments open, the blog index on the
+  front page, a static front page, a posts page, search results, an empty
+  search and a 404 with axe-core (WCAG 2.0, 2.1 and 2.2 A and AA rules) and
+  expects no violations; a failure lists each rule, its impact, the elements
+  and a help link. It also checks with the keyboard that the first Tab
+  focuses a visible skip link and Enter moves focus to `<main>`, that every
+  focused link and button shows an outline or shadow, and that the Disclosure
+  Group button is reachable with Tab and toggles all details with Enter and
+  Space.
 
 ## Release
 

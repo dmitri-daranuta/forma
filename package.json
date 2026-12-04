@@ -25,6 +25,7 @@
 		"test:e2e": "node tests/browser/run-e2e.cjs"
 	},
 	"devDependencies": {
+		"@axe-core/playwright": "4.14.0",
 		"@playwright/test": "1.56.1",
 		"@types/react": "18.3.26",
 		"@wordpress/block-editor": "20.1.0",
