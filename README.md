@@ -75,6 +75,7 @@ src/styles/
 ├── base/             # HTML element styles
 │   └── _typography.scss
 ├── components/       # parts rendered by PHP templates
+│   ├── _root-padding.scss
 │   └── _skip-link.scss
 ├── main.scss         # frontend entry → build/styles/main.css
 └── editor.scss       # editor entry → build/styles/editor.css
@@ -203,7 +204,7 @@ behavior.
 
 Use a disposable WordPress site with Qelvo active, an English editor,
 and an account that can publish and delete pages. From the theme directory,
-after `npm ci` and `npm run build`, install Chromium and run the test:
+after `npm ci` and `npm run build`, install Chromium and run the tests:
 
 ```sh
 PLAYWRIGHT_BROWSERS_PATH=0 npm exec -- playwright install chromium
@@ -218,7 +219,10 @@ The test inserts the theme pattern, edits a Callout in the Gutenberg iframe,
 reloads the editor, and checks the published page as a visitor. It also
 checks that the Disclosure Group works, that the script is absent on a
 page without the block, and that individual Details work with JavaScript
-disabled. The test deletes the pages it creates.
+disabled. `alignment.spec.cjs` creates a page with a paragraph, a wide Group
+and a full Group, and checks their widths and positions at a 1440px viewport,
+the site title's alignment with the content column, and the post width on a
+search listing. The tests run one at a time and delete the pages they create.
 
 ## Release
 
@@ -234,8 +238,24 @@ Qelvo is licensed under the GNU General Public License v2 or later. See
 
 ## Style ownership
 
-`theme.json` owns the theme's content widths and uses WordPress's spacing
-preset for the page inset. Callout inherits typography and text color, and
+`theme.json` owns the theme's content and wide widths (42rem and 72rem) and
+uses WordPress's spacing preset for the page inset. It turns on
+`useRootPaddingAwareAlignments`, so core applies the side inset to elements
+with the `has-global-padding` class instead of `body`, and full-width blocks
+reach the viewport edges with negative margins while their content keeps the
+inset. Core moves the top and bottom inset to `.wp-site-blocks`, a wrapper
+only block themes render, so `src/styles/components/_root-padding.scss` puts
+it back on `body` using core's `--wp--style--root--padding-*` properties.
+
+The templates put `is-layout-constrained has-global-padding` on the element
+that directly wraps the content. On a single post or page that is the
+`<article>` around the title, `the_content()` and the page links, so blocks
+inside it get the content width, `alignwide` blocks the wide width and
+`alignfull` blocks the full viewport width. On listings it is `<main>`, which
+constrains each post to the content width. The header uses the same classes,
+so the site title lines up with the content column.
+
+Callout inherits typography and text color, and
 uses the same spacing preset for its inset. Its leading border and paragraph
 spacing belong to the block; its editor-only minimum height keeps an empty
 message editable.

@@ -7,11 +7,18 @@
 
 get_header();
 ?>
-<main id="main" class="is-layout-constrained">
+<?php
+/*
+ * Layout classes go on the element that directly wraps the posts' content:
+ * the <article> on singular views, so wide and full aligned blocks can break
+ * out of it, and <main> on listings, which constrains each post as a whole.
+ */
+?>
+<main id="main"<?php echo is_singular() ? '' : ' class="is-layout-constrained has-global-padding"'; ?>>
 	<?php if ( have_posts() ) : ?>
 		<?php while ( have_posts() ) : ?>
 			<?php the_post(); ?>
-			<article id="post-<?php the_ID(); ?>" <?php post_class( 'is-layout-constrained' ); ?>>
+			<article id="post-<?php the_ID(); ?>" <?php post_class( is_singular() ? 'is-layout-constrained has-global-padding' : '' ); ?>>
 				<?php if ( is_singular() ) : ?>
 					<?php the_title( '<h1>', '</h1>' ); ?>
 					<?php the_content(); ?>

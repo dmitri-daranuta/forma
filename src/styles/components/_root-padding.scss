@@ -1,0 +1,8 @@
+// Top and bottom root padding for the classic page shell. With
+// useRootPaddingAwareAlignments, core no longer pads body: left and right
+// padding move to .has-global-padding, and top and bottom padding go to
+// .wp-site-blocks, a wrapper only block themes render. This applies the same
+// theme.json values, through core's custom properties, to body instead.
+body {
+	padding-block: var(--wp--style--root--padding-top) var(--wp--style--root--padding-bottom);
+}
