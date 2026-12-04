@@ -26,7 +26,7 @@
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "4.14.0",
-		"@playwright/test": "1.56.1",
+		"@playwright/test": "1.65.2",
 		"@types/react": "18.3.26",
 		"@wordpress/block-editor": "20.1.0",
 		"@wordpress/blocks": "17.2.0",

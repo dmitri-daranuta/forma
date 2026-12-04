@@ -73,9 +73,7 @@ jobs:
   e2e:
     name: Browser tests (WordPress ${{ matrix.wordpress }}, PHP ${{ matrix.php }})
     needs: assets
-    # Playwright 1.56 installs Chromium's system dependencies only on the
-    # Ubuntu releases it supports; ubuntu-latest has moved past them.
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false

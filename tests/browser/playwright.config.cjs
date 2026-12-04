@@ -12,6 +12,9 @@ module.exports = defineConfig( {
 	use: {
 		baseURL: baseURL && new URL( baseURL.replace( /\/?$/, '/' ) ).href,
 		browserName: 'chromium',
+		// Keep evidence of failures in outputDir, which CI uploads.
+		trace: 'retain-on-failure',
+		screenshot: 'only-on-failure',
 		launchOptions: {
 			executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,
 		},
