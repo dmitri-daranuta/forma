@@ -1,0 +1,8 @@
+@use "../abstracts/mixins" as *;
+
+// Core's class for text meant for screen readers only, used by the search
+// form label, pagination and comment headings. Classic themes style it.
+.screen-reader-text:not(:focus) {
+
+	@include visually-hidden;
+}

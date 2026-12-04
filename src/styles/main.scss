@@ -1,4 +1,9 @@
 // Frontend entry: compiled to build/styles/main.css.
+@use "base/media";
 @use "base/typography";
 @use "components/root-padding";
+@use "components/screen-reader-text";
 @use "components/skip-link";
+@use "components/header";
+@use "components/nav";
+@use "components/footer";

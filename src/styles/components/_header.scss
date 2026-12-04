@@ -1,0 +1,33 @@
+@use "../abstracts/breakpoints" as *;
+
+// Site header from header.php: site title or logo, then the primary menu.
+// The menu wraps below the title on narrow screens.
+.qelvo-header {
+	margin-block-end: var(--wp--preset--spacing--50);
+}
+
+.qelvo-header__inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--wp--preset--spacing--20) var(--wp--preset--spacing--40);
+
+	@include from(md) {
+		justify-content: space-between;
+	}
+}
+
+// Same look whether the title is the page's <h1> or a <p>.
+.qelvo-header__title {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: inherit;
+}
+
+:where(.qelvo-header__title) a {
+	text-decoration: none;
+}
+
+:where(.qelvo-header__title) .custom-logo-link {
+	display: block;
+}

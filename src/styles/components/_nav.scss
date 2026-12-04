@@ -1,0 +1,14 @@
+// Menus printed by wp_nav_menu() in the header and footer: one level of
+// links in a row that wraps on narrow screens.
+.qelvo-nav__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--20) var(--wp--preset--spacing--30);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+:where(.qelvo-nav__list) .current-menu-item > a {
+	text-decoration: none;
+}

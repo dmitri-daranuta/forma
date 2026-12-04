@@ -101,9 +101,14 @@ src/styles/
 │   ├── _breakpoints.scss
 │   └── _mixins.scss
 ├── base/             # HTML element styles
+│   ├── _media.scss
 │   └── _typography.scss
 ├── components/       # parts rendered by PHP templates
+│   ├── _footer.scss
+│   ├── _header.scss
+│   ├── _nav.scss
 │   ├── _root-padding.scss
+│   ├── _screen-reader-text.scss
 │   └── _skip-link.scss
 ├── main.scss         # frontend entry → build/styles/main.css
 └── editor.scss       # editor entry → build/styles/editor.css
@@ -125,6 +130,13 @@ empty `.js` files webpack would otherwise emit for them.
 | PHP-rendered parts (header, footer, nav) | `src/styles/components/` |
 | Anything that belongs to one block | `src/blocks/<slug>/style.scss`, never the global files |
 | Editor-only rules | The block's `admin.scss`, or `src/styles/editor.scss` for global ones |
+
+PHP-rendered components use BEM class names with a `qelvo-` prefix, such as
+`.qelvo-header`, `.qelvo-header__nav` and `.qelvo-footer__info`; never
+generic names like `.header` or `.menu`. Both menus share `.qelvo-nav` and
+`.qelvo-nav__list`. `_screen-reader-text.scss` styles core's
+`.screen-reader-text` class, which the search form, pagination and comments
+use for labels meant only for screen readers.
 
 Files in `abstracts/` must never output CSS, because every file that uses them
 would get its own copy. Blocks can use them, for example in

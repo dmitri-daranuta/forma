@@ -1,0 +1,6 @@
+// Keep images, such as post thumbnails, inside their column at their aspect
+// ratio. Width and height attributes still reserve space while they load.
+:where(img) {
+	max-width: 100%;
+	height: auto;
+}
