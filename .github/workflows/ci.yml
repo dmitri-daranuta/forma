@@ -39,7 +39,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['7.4', '8.1', '8.3', '8.4']
+        php: ['8.3', '8.4']
     steps:
       - uses: actions/checkout@v4
 
@@ -60,14 +60,14 @@ jobs:
           restore-keys: composer-${{ runner.os }}-php${{ matrix.php }}-
 
       - run: composer validate --strict
-      # config.platform.php pins dependency resolution to PHP 7.4, so the
+      # config.platform.php pins dependency resolution to PHP 8.3, so the
       # same lock file installs on every version in the matrix.
       - run: composer install --no-interaction --no-progress
       - name: Check PHP syntax
         run: find . -name '*.php' -not -path './vendor/*' -not -path './node_modules/*' -not -path './build/*' -print0 | xargs -0 -n1 php -l
-      # PHPCompatibilityWP checks every version from 7.4 up (testVersion 7.4-),
+      # PHPCompatibilityWP checks every version from 8.3 up (testVersion 8.3-),
       # so the coding standards run once.
-      - if: matrix.php == '7.4'
+      - if: matrix.php == '8.3'
         run: composer lint:php
 
   e2e:
@@ -82,7 +82,7 @@ jobs:
           # Minimum supported versions.
           - wordpress: '6.8'
             core: https://wordpress.org/wordpress-6.8.13.zip
-            php: '7.4'
+            php: '8.3'
           # Newest versions. An empty WP_ENV_CORE means the latest release.
           - wordpress: latest
             core: ''

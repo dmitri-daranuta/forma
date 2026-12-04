@@ -1,7 +1,7 @@
 # Qelvo
 
 A standalone classic WordPress theme that keeps each Gutenberg block in its
-own folder. It requires WordPress 6.8+ and PHP 7.4+.
+own folder. It requires WordPress 6.8+ and PHP 8.3+.
 
 ## Start a project
 
@@ -259,7 +259,7 @@ source. `npm run format` applies WordPress JavaScript and JSON formatting.
 Types come from the `@wordpress/*` packages themselves; WordPress provides
 those packages at runtime, so the build does not bundle them.
 
-PHP follows the WordPress Coding Standards and is checked for PHP 7.4
+PHP follows the WordPress Coding Standards and is checked for PHP 8.3
 compatibility. `composer install` adds the tools, then:
 
 ```sh
@@ -277,8 +277,8 @@ its older run.
 | Job | What it runs |
 | --- | --- |
 | `assets` | `npm ci`, build, typecheck, JS and CSS lint. |
-| `php` | On PHP 7.4, 8.1, 8.3 and 8.4: `composer validate`, `composer install` and `php -l` on every theme PHP file. PHPCS runs once, on 7.4; `PHPCompatibilityWP` with `testVersion 7.4-` already checks every newer version. |
-| `e2e` | After `assets` passes: the browser tests (see "Browser tests") on wp-env, once with WordPress 6.8 and PHP 7.4 (the minimum supported) and once with the latest WordPress and PHP 8.4. Traces and screenshots are uploaded as an artifact when a run fails. |
+| `php` | On PHP 8.3 and 8.4: `composer validate`, `composer install` and `php -l` on every theme PHP file. PHPCS runs once, on 8.3; `PHPCompatibilityWP` with `testVersion 8.3-` already checks every newer version. |
+| `e2e` | After `assets` passes: the browser tests (see "Browser tests") on wp-env, once with WordPress 6.8 and PHP 8.3 (the minimum supported) and once with the latest WordPress and PHP 8.4. Traces and screenshots are uploaded as an artifact when a run fails. |
 
 ## Translations
 
@@ -339,7 +339,7 @@ npm run env:stop
 example `npm run test:e2e -- tokens`. `npm run env:clean` resets the
 databases. To test other versions, set `WP_ENV_CORE` (a source such as
 `https://wordpress.org/wordpress-6.8.13.zip`; empty means the latest release)
-and `WP_ENV_PHP_VERSION` (for example `7.4`) before `env:start`, and run
+and `WP_ENV_PHP_VERSION` (for example `8.4`) before `env:start`, and run
 `env:clean` when moving between WordPress versions, because a database from a
 newer version asks for an update. Keep personal settings in
 `.wp-env.override.json`, which Git ignores.
