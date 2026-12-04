@@ -9,6 +9,12 @@ on:
 permissions:
   contents: read
 
+# One run per branch, tag or pull request. A new push to a pull request
+# cancels its older run; runs on main and tags always finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   assets:
     name: Build, typecheck and lint assets
@@ -28,19 +34,38 @@ jobs:
       - run: npm run lint:css
 
   php:
-    name: PHP lint and coding standards
+    name: PHP ${{ matrix.php }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.1', '8.3', '8.4']
     steps:
       - uses: actions/checkout@v4
 
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '7.4'
+          php-version: ${{ matrix.php }}
           tools: composer:v2
           coverage: none
 
+      - name: Get the Composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: composer-${{ runner.os }}-php${{ matrix.php }}-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-${{ runner.os }}-php${{ matrix.php }}-
+
       - run: composer validate --strict
+      # config.platform.php pins dependency resolution to PHP 7.4, so the
+      # same lock file installs on every version in the matrix.
       - run: composer install --no-interaction --no-progress
       - name: Check PHP syntax
-        run: find . -name '*.php' -not -path './vendor/*' -not -path './node_modules/*' -print0 | xargs -0 -n1 php -l
-      - run: composer lint:php
+        run: find . -name '*.php' -not -path './vendor/*' -not -path './node_modules/*' -not -path './build/*' -print0 | xargs -0 -n1 php -l
+      # PHPCompatibilityWP checks every version from 7.4 up (testVersion 7.4-),
+      # so the coding standards run once.
+      - if: matrix.php == '7.4'
+        run: composer lint:php

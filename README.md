@@ -270,9 +270,14 @@ composer format:php  # fix what can be fixed automatically
 The rules live in `phpcs.xml.dist`; a local `phpcs.xml` overrides them.
 `.editorconfig` sets tabs, LF line endings and final newlines for editors.
 
-GitHub Actions (`.github/workflows/ci.yml`) runs the build, typecheck, JS and
-CSS lint, `composer validate`, a PHP 7.4 syntax check and PHPCS on every push
-to `main`, every `v*` tag and every pull request.
+GitHub Actions (`.github/workflows/ci.yml`) runs on every push to `main`,
+every `v*` tag and every pull request. A newer push to a pull request cancels
+its older run.
+
+| Job | What it runs |
+| --- | --- |
+| `assets` | `npm ci`, build, typecheck, JS and CSS lint. |
+| `php` | On PHP 7.4, 8.1, 8.3 and 8.4: `composer validate`, `composer install` and `php -l` on every theme PHP file. PHPCS runs once, on 7.4; `PHPCompatibilityWP` with `testVersion 7.4-` already checks every newer version. |
 
 ## Translations
 
