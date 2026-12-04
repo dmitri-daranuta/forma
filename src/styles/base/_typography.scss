@@ -8,3 +8,9 @@
 :where(small) {
 	font-size: var(--wp--preset--font-size--small);
 }
+
+// Inline code and plain <pre>. theme.json has no element for these; it styles
+// the Code and Preformatted blocks itself.
+:where(code, kbd, pre, samp) {
+	font-family: var(--wp--preset--font-family--monospace);
+}
