@@ -5,8 +5,8 @@
 	"license": "GPL-2.0-or-later",
 	"description": "A classic WordPress starter theme with one folder per Gutenberg block.",
 	"engines": {
-		"node": "^22.11.0 || ^24.0.0",
-		"npm": ">=10"
+		"node": ">=24.18.0",
+		"npm": ">=11.16.0"
 	},
 	"browserslist": [
 		"defaults"
@@ -19,7 +19,7 @@
 		"env:clean": "wp-env reset all",
 		"format": "wp-scripts format src tsconfig.json package.json theme.json",
 		"lint:css": "wp-scripts lint-style \"src/**/*.scss\"",
-		"lint:js": "wp-scripts lint-js --resolve-plugins-relative-to node_modules/@wordpress/eslint-plugin src",
+		"lint:js": "wp-scripts lint-js src",
 		"typecheck": "tsc --noEmit",
 		"test:smoke": "playwright test --config tests/browser/playwright.config.cjs",
 		"test:e2e": "node tests/browser/run-e2e.cjs"
@@ -36,7 +36,7 @@
 		"@wordpress/prettier-config": "5.2.0",
 		"@wordpress/scripts": "37.2.0",
 		"eslint-import-resolver-typescript": "4.4.5",
-		"prettier": "npm:wp-prettier@3.0.3",
+		"prettier": "npm:wp-prettier@3.9.6",
 		"typescript": "5.9.3",
 		"webpack-remove-empty-scripts": "1.1.1"
 	},
