@@ -43,26 +43,39 @@ test( 'authors in Gutenberg and loads the disclosure script only where used', as
 			page.getByRole( 'dialog', { name: 'Welcome to the block editor' } )
 		).toHaveCount( 0 );
 
-		await page.evaluate( async ( postTitle ) => {
-			const { blocks, data } = window.wp;
-			const patterns = await data
-				.resolveSelect( 'core' )
-				.getBlockPatterns();
-			const pattern = patterns.find(
-				( item ) => item.name === 'qelvo/intro-with-action'
-			);
-			if ( ! pattern ) {
-				throw new Error(
-					'The theme pattern is missing from the inserter.'
-				);
-			}
-			data.dispatch( 'core/editor' ).editPost( { title: postTitle } );
-			data.dispatch( 'core/block-editor' ).insertBlocks( [
-				...blocks.parse( pattern.content ),
-				blocks.createBlock( 'qelvo/callout' ),
-				blocks.createBlock( 'qelvo/disclosure-group' ),
-			] );
-		}, title );
+		// Read the pattern from the endpoint the inserter uses, outside the
+		// editor page: on a fresh site the request also loads the remote
+		// pattern directory, which can take long enough on a slow runner for
+		// an in-page await to lose its execution context.
+		const nonceResponse = await page.request.get(
+			'wp-admin/admin-ajax.php?action=rest-nonce'
+		);
+		expect( nonceResponse.ok() ).toBe( true );
+		const patternsResponse = await page.request.get(
+			'?rest_route=/wp/v2/block-patterns/patterns',
+			{ headers: { 'X-WP-Nonce': await nonceResponse.text() } }
+		);
+		expect( patternsResponse.ok() ).toBe( true );
+		const pattern = ( await patternsResponse.json() ).find(
+			( item ) => item.name === 'qelvo/intro-with-action'
+		);
+		expect(
+			pattern,
+			'The theme pattern is missing from the inserter.'
+		).toBeTruthy();
+
+		await page.evaluate(
+			( { postTitle, patternContent } ) => {
+				const { blocks, data } = window.wp;
+				data.dispatch( 'core/editor' ).editPost( { title: postTitle } );
+				data.dispatch( 'core/block-editor' ).insertBlocks( [
+					...blocks.parse( patternContent ),
+					blocks.createBlock( 'qelvo/callout' ),
+					blocks.createBlock( 'qelvo/disclosure-group' ),
+				] );
+			},
+			{ postTitle: title, patternContent: pattern.content }
+		);
 
 		const callout = canvas.getByLabel( 'Callout message' );
 		const details = '.wp-block-qelvo-disclosure-group > details';
